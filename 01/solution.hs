@@ -15,17 +15,25 @@ countHelper :: Ord a => [a] -> Map a Int -> Map a Int
 countHelper (x : xs) acc = countHelper xs $ Map.alter inc x acc
 countHelper [] acc = acc
 
+top3Product :: [(Int, b)] -> Int
 top3Product = product . map fst . take 3
+
+countsAsList :: Ord a => [a] -> [(a, Int)]
+countsAsList = Map.toList . counts
+
+countsAsSortedList :: Ord a => [a] -> [(a, Int)]
+countsAsSortedList = (sortBy (comparing snd)) . countsAsList
+
+parseIntLines :: String -> [Int]
+parseIntLines = (map (read::String->Int)) . lines
 
 main :: IO ()
 main = do
     s <- readFile "input"
-    let ints = map (read::String->Int) $ lines s
-    let cnts = counts ints
-    let asList = Map.toList cnts
-    let srt = sortBy (comparing snd) asList
-    let prdLeastCommon = top3Product srt
-    let prdMostCommon = top3Product $ reverse srt
+    let ints = parseIntLines s
+    let sortedCounts = countsAsSortedList ints
+    let prdLeastCommon = top3Product sortedCounts
+    let prdMostCommon = top3Product $ reverse sortedCounts
     putStr "Least common: "
     print prdLeastCommon
     putStr "Most common: "
