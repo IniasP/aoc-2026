@@ -64,7 +64,7 @@ main = do
   putStr "Program: "
   putStrLn program
   putStr "Solution 1: "
-  putStrLn $ show $ processProgram program extractFirst
+  print $ processProgram program extractFirst
   putStr "Solution 2: "
-  putStrLn $ show $ processProgram program extractLargestDistanceInstruction
+  print $ processProgram program extractLargestDistanceInstruction
   return ()

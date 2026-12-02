@@ -27,7 +27,7 @@ main = do
     let prdLeastCommon = top3Product srt
     let prdMostCommon = top3Product $ reverse srt
     putStr "Least common: "
-    putStrLn $ show prdLeastCommon
+    print prdLeastCommon
     putStr "Most common: "
-    putStrLn $ show prdMostCommon
+    print prdMostCommon
     return ()
