@@ -1,7 +1,7 @@
 getProgram :: String -> String
 getProgram x = case lines x of
   [] -> ""
-  x : xs -> x
+  p : _ -> p
 
 -- pattern is an infinite string
 pattern :: String
@@ -11,14 +11,14 @@ indexFrom1Of :: Char -> String -> Int
 indexFrom1Of = indexOfAcc 1
 
 indexOfAcc :: Int -> Char -> String -> Int
-indexOfAcc acc a [] = error "char not in string"
+indexOfAcc _ _ [] = error "char not in string"
 indexOfAcc acc a (x : xs) =
   if a == x
     then acc
     else indexOfAcc (acc + 1) a xs
 
 distFromTo :: Char -> Char -> String -> Int
-distFromTo a b [] = 0
+distFromTo _ _ [] = 0
 distFromTo a b (x : xs) =
   if a == x
     then indexFrom1Of b xs
@@ -33,14 +33,16 @@ processProgram = processProgramAcc 0 'r'
 processProgramAcc :: Int -> Char -> String -> (Char -> String -> (Char, String)) -> Int
 processProgramAcc acc _ [] _ = acc
 processProgramAcc acc curr instr f =
-  let (next, rem) = f curr instr
-   in processProgramAcc (acc + (dist curr next)) next rem f
+  let (next, others) = f curr instr
+   in processProgramAcc (acc + (dist curr next)) next others f
 
 extractFirst :: Char -> String -> (Char, String)
 extractFirst _ (x : xs) = (x, xs)
+extractFirst _ [] = error "empty list"
 
 extractLargestDistanceInstruction :: Char -> String -> (Char, String)
 extractLargestDistanceInstruction curr (x : xs) = extractLargestDistanceInstructionAcc x curr [] xs
+extractLargestDistanceInstruction _ [] = error "empty list"
 
 extractLargestDistanceInstructionAcc :: Char -> Char -> String -> String -> (Char, String)
 extractLargestDistanceInstructionAcc winnerAcc _ skipped [] = (winnerAcc, skipped)
@@ -59,7 +61,7 @@ extractLargestDistanceInstructionAcc winnerAcc curr skipped (x : xs) =
 
 main :: IO ()
 main = do
-  s <- readFile "input"
+  s <- readFile "02/input"
   let program = getProgram s
   putStr "Program: "
   putStrLn program
